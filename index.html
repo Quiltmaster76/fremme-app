@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fremme – GPS-vekkerklokke for buss og tog</title>
+<meta name="description" content="Fremme vekker deg når du nærmer deg stoppet ditt, uansett forsinkelser. Virker med låst skjerm. Alarmen er alltid gratis.">
+<meta name="theme-color" content="#101016">
+<meta property="og:title" content="Nattbussen snur ikke for deg.">
+<meta property="og:description" content="Fremme er vekkerklokka som går på sted i stedet for tid.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:url" content="https://fremme.app/">
+<meta property="og:image" content="https://fremme.app/bilder/deling.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nattbussen snur ikke for deg. Varsel fra Fremme: Du er fremme!">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fremme.app/">
+<link rel="icon" href="bilder/ikon.png">
+<link rel="apple-touch-icon" href="bilder/ikon.png">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(skrifter/InstrumentSerif_400Regular.ttf);font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(skrifter/InstrumentSerif_400Regular_Italic.ttf);font-display:swap}
+@font-face{font-family:"Instrument Sans";font-weight:400;src:url(skrifter/InstrumentSans_400Regular.ttf);font-display:swap}
+@font-face{font-family:"Instrument Sans";font-weight:600;src:url(skrifter/InstrumentSans_600SemiBold.ttf);font-display:swap}
+
+:root{--natt:#101016;--lys:#f0eee8;--dempet:#aaaab4;--papir:#f5f3ef;--blekk:#1a1916;--gra:#595750;--bla:#3d5a80;--himmel:#7ea6d6;--varm:#d47a59}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papir);color:var(--blekk);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,54px)}
+h3{font-size:28px}
+a{color:inherit;text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--varm);outline-offset:4px;border-radius:4px}
+.band{padding:clamp(56px,8vw,104px) max(6vw,20px)}
+.inn{max-width:1120px;margin:auto}
+
+/* Natt: toppen */
+.topp{background:var(--natt);color:var(--lys);position:relative;overflow:hidden;padding-block:28px 0}
+.topp nav{display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:12px;font:400 28px "Instrument Serif",Georgia,serif;margin-right:auto}
+.logo img{width:40px;border-radius:9px}
+.topp nav a{text-decoration:none;padding:10px 0}
+.topp nav a:hover{text-decoration:underline}
+.helt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding-top:clamp(28px,4vw,48px)}
+.helt h1{font-size:clamp(48px,7vw,92px);line-height:.98}
+.helt h1 em{color:var(--himmel);white-space:nowrap}
+.helt>div:first-child{padding-bottom:clamp(32px,5vw,72px)}
+.helt .ingress{font-size:20px;color:#d3d1cc;max-width:32em;margin:26px 0 30px}
+.merke{display:inline-block}
+.snart{font-weight:600;margin-top:18px}
+.liten{color:var(--dempet);font-size:15px;margin-top:4px}
+.scene{position:relative;display:flex;justify-content:center}
+.ringer{position:absolute;width:980px;left:50%;top:46%;transform:translate(-50%,-50%);max-width:none}
+.tlf{position:relative;width:min(100%,300px);border-radius:46px;padding:9px;background:#2b2b34;box-shadow:0 0 0 1px #55555f,0 30px 70px #0009}
+.tlf img{border-radius:38px}
+.scene .tlf{margin-bottom:-110px}
+
+/* Slik virker det */
+.steg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:48px;padding:0;list-style:none}
+.steg .bilde{height:400px;overflow:hidden;border-radius:28px;background:#dfe7ef;padding:32px 32px 0;display:flex;justify-content:center;margin-bottom:22px}
+.steg .bilde.bunn{padding:0 32px 32px;align-items:flex-end}
+.steg .bilde.svart{background:var(--natt)}
+.steg .tlf{width:236px;flex:none;align-self:flex-start;padding:6px;border-radius:36px;box-shadow:none}
+.steg .tlf img{border-radius:30px}
+.steg .bunn .tlf{align-self:flex-end}
+.steg p{color:var(--gra);margin-top:8px}
+
+/* Følg bussen */
+.folg{background:var(--bla);color:#fff;padding-block:0}
+.folg .inn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.folg .tekst{padding-block:72px}
+.folg p{margin-top:20px;max-width:34em;color:#e8eef5}
+.folg small{display:block;margin-top:20px;font-size:15px;color:#d5e0ec}
+.par{display:flex;gap:20px;justify-content:center;align-self:end;height:560px;overflow:hidden;padding-top:56px}
+.par .tlf{width:250px;flex:none;align-self:flex-start}
+.par .tlf+.tlf{margin-top:64px}
+
+/* Trygghet */
+.fakta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;margin-top:36px}
+.fakta div{border-top:1px solid #cfcbc2;padding:24px 0 30px}
+.fakta p{color:var(--gra);margin-top:8px;max-width:34em}
+
+/* Spørsmål */
+.spm{background:#e9e5dc}
+.spm .inn{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:48px}
+details{border-bottom:1px solid #c5c0b4}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:18px 0}
+details p{padding-bottom:20px;max-width:38em;color:#45433d}
+
+footer{background:var(--natt);color:var(--lys)}
+footer h2{max-width:12em}
+footer .rad{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:40px}
+footer .rad a{padding:8px 0}
+footer .en{color:var(--dempet);max-width:40em;margin-top:22px}
+footer .kilder{color:var(--dempet);font-size:14px;margin-top:32px}
+
+@media(max-width:820px){
+  .helt,.folg .inn,.spm .inn{grid-template-columns:minmax(0,1fr)}
+  .folg .inn,.spm .inn{gap:0}
+  .helt>div:first-child{padding-bottom:0}
+  .topp nav a{display:none}
+  .scene .tlf{width:250px;margin-bottom:-150px}
+  .steg{grid-template-columns:minmax(0,1fr);max-width:420px;margin-inline:auto;gap:44px}
+  .folg .tekst{padding-bottom:0}
+  .par{height:460px}
+  .par .tlf{width:200px;border-radius:34px;padding:6px}
+  .par .tlf img{border-radius:28px}
+  .fakta{grid-template-columns:minmax(0,1fr)}
+  .spm h2{margin-bottom:24px}
+}
+@media(max-width:460px){.par{gap:12px}.par .tlf{width:calc(50% - 6px);border-radius:26px}.par .tlf img{border-radius:20px}.par{height:380px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="band topp">
+  <div class="inn">
+    <nav aria-label="Hovedmeny">
+      <span class="logo"><img src="bilder/ikon.png" alt="" width="40" height="40">Fremme</span>
+      <a href="#slik">Slik virker det</a>
+      <a href="#folg">Følg bussen</a>
+      <a href="#sporsmal">Spørsmål</a>
+    </nav>
+    <div class="helt">
+      <div>
+        <h1>Nattbussen <em>snur ikke</em> for deg.</h1>
+        <p class="ingress">Fremme er vekkerklokka som går på sted i stedet for tid. Sett målet ditt, legg bort telefonen og bli vekket når du nærmer deg, uansett forsinkelser.</p>
+        <a class="merke" href="https://apps.apple.com/no/app/id6833546999"><img src="bilder/app-store-norsk.svg" width="180" height="60" alt="Last ned fra App Store"></a>
+        <p class="snart">Kommer snart til Android</p>
+        <p class="liten">Alarmen er alltid gratis. Ingen konto og ingen reklame.</p>
+      </div>
+      <div class="scene">
+        <svg class="ringer" viewBox="0 0 980 980" fill="none" stroke="#d47a59" aria-hidden="true">
+          <circle cx="490" cy="490" r="230" fill="#d47a59" fill-opacity=".10" stroke-opacity=".8" stroke-width="2"/>
+          <circle cx="490" cy="490" r="350" fill="#d47a59" fill-opacity=".05" stroke-opacity=".45" stroke-width="2"/>
+          <circle cx="490" cy="490" r="480" stroke-opacity=".22" stroke-width="2"/>
+        </svg>
+        <div class="tlf"><img src="bilder/alarm-0228.jpg" width="640" height="1391" alt="Låst iPhone der alarmen går: «Du er fremme!»"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="slik">
+  <div class="inn">
+    <h2>Tre trykk, så kan du sove</h2>
+    <ol class="steg">
+      <li>
+        <div class="bilde"><div class="tlf"><img loading="lazy" src="bilder/natt.jpg" width="640" height="1391" alt="Kartet i Fremme med et valgt stopp i Trondheim"></div></div>
+        <h3>Velg stoppet</h3>
+        <p>Søk etter en holdeplass eller adresse, eller trykk rett i kartet.</p>
+      </li>
+      <li>
+        <div class="bilde bunn"><div class="tlf"><img loading="lazy" src="bilder/velg-mal.jpg" width="640" height="1391" alt="Valg av radius, lyd og vibrasjon i Fremme"></div></div>
+        <h3>Velg hvor tidlig</h3>
+        <p>Bli vekket fra 50 meter til 2 kilometer før du er framme.</p>
+      </li>
+      <li>
+        <div class="bilde bunn svart"><div class="tlf"><img loading="lazy" src="bilder/alarm-0728.jpg" width="640" height="1391" alt="Knapp for å stoppe alarmen på låst skjerm"></div></div>
+        <h3>Legg bort telefonen</h3>
+        <p>Alarmen går også når skjermen er låst. Skyv for å stoppe den.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band folg" id="folg">
+  <div class="inn">
+    <div class="tekst">
+      <h2>Følg bussen mens du er på den</h2>
+      <p>Se avganger nær deg, og følg bussen, trikken eller toget på kartet med forsinkelse og neste stopp. Trykk på et stopp på ruten, så blir det målet ditt.</p>
+      <p>Går turen under bakken, kan Fremme også vekke deg etter rutetiden.</p>
+      <small>Gjelder i Norge. Posisjonen kommer fra kjøretøyet der selskapet deler den. Ellers er den beregnet ut fra sanntidstidene.</small>
+    </div>
+    <div class="par">
+      <div class="tlf"><img loading="lazy" src="bilder/folg-bussen.jpg" width="640" height="1391" alt="Linje 311 vist på kartet, med tre stopp igjen til Dronningens gate"></div>
+      <div class="tlf"><img loading="lazy" src="bilder/avganger.jpg" width="640" height="1391" alt="Liste over avganger fra Trondheim S"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="inn">
+    <h2>Laget for å vekke deg</h2>
+    <div class="fakta">
+      <div><h3>Når bussen er forsinket</h3><p>Alarmen følger hvor du er, ikke klokka. Kommer du fram ti minutter for sent, går den ti minutter senere.</p></div>
+      <div><h3>Når GPS-en forsvinner</h3><p>I en tunnel regner Fremme ut hvor du er, ut fra fart og retning.</p></div>
+      <div><h3>Når batteriet er lavt</h3><p>Langt fra målet bruker Fremme grov og strømsparende posisjon. Den blir mer nøyaktig når du nærmer deg.</p></div>
+      <div><h3>Når du vil være i fred</h3><p>Ingen konto, ingen reklame og ingen sporing. Posisjonen din sendes aldri til oss.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band spm" id="sporsmal">
+  <div class="inn">
+    <h2>Spørsmål og svar</h2>
+    <div>
+      <details open><summary>Høres alarmen når telefonen står på lydløs?</summary><p>Ja. Med iOS 26 eller nyere går den som en ekte alarm, også på lydløs og med Fokus på, når du har gitt Fremme lov til å bruke alarmer. På eldre versjoner spiller appen lyden selv, så lenge den kjører i bakgrunnen.</p></details>
+      <details><summary>Hva koster det?</summary><p>Selve alarmen er alltid gratis, også med låst skjerm. I lanseringsperioden er alt det andre gratis også. Noen av ekstrafunksjonene kan senere bli en del av en betalt utgave.</p></details>
+      <details><summary>Må appen være åpen?</summary><p>Nei. Start alarmen og lås telefonen. Ikke sveip appen bort, og la den få bruke posisjonen din «Alltid», ellers kan ikke alarmen gå i bakgrunnen.</p></details>
+      <details><summary>Kan jeg stole helt på den?</summary><p>Fremme er laget for å tåle både forsinkelser og tunneler, men er avhengig av telefonen, batteriet og posisjonen. Ha en ekstra alarm når du absolutt ikke kan kjøre forbi.</p></details>
+      <details><summary>Hva sendes ut fra telefonen?</summary><p>Når du søker eller ser avganger nær deg, sendes søket og posisjonen til tjenester som Entur. Hele oversikten står i <a href="https://quiltmaster76.github.io/fremme-web/personvern.html">personvernerklæringen</a>.</p></details>
+      <details><summary>Når kommer Android?</summary><p>Android-utgaven testes nå. Vil du være med og teste, kan du sende en <a href="mailto:support@fremme.app?subject=Teste%20Fremme%20p%C3%A5%20Android">e-post</a>.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <div class="inn">
+    <h2>Sov godt. Vi sier fra.</h2>
+    <p class="en" lang="en">In English, the app is called GeoWake: a GPS alarm that wakes you as you approach your stop. It launches in Norway first.</p>
+    <div class="rad">
+      <a href="mailto:support@fremme.app">Kontakt</a>
+      <a href="https://quiltmaster76.github.io/fremme-web/personvern.html">Personvern</a>
+      <a href="https://quiltmaster76.github.io/fremme-web/personvern.html#en" lang="en">Privacy</a>
+    </div>
+    <p class="kilder">Laget i Norge av Ketil Solberg. Sanntidsdata fra Entur (NLOD). Holdeplasser utenfor Norge fra © OpenStreetMap-bidragsytere (ODbL).</p>
+  </div>
+</footer>
+</body>
+</html>
