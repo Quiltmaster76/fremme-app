@@ -19,6 +19,7 @@
 <link rel="canonical" href="https://fremme.app/">
 <link rel="icon" href="bilder/ikon.png">
 <link rel="apple-touch-icon" href="bilder/ikon.png">
+<script>if(/Android/i.test(navigator.userAgent))document.documentElement.className='android'</script>
 <style>
 @font-face{font-family:"Instrument Serif";src:url(skrifter/InstrumentSerif_400Regular.ttf);font-display:swap}
 @font-face{font-family:"Instrument Serif";font-style:italic;src:url(skrifter/InstrumentSerif_400Regular_Italic.ttf);font-display:swap}
@@ -53,6 +54,12 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--varm);outline-offs
 .helt .ingress{font-size:20px;color:#d3d1cc;max-width:32em;margin:26px 0 30px}
 .merke{display:inline-block}
 .snart{font-weight:600;margin-top:18px}
+.for-android,.android .ellers{display:none}
+.android .for-android{display:block}
+.for-android .snart{font-size:20px;margin:0 0 14px}
+.for-android .liten{margin:12px 0 6px}
+.for-android .liten a{display:inline-block;padding:8px 0;color:var(--lys)}
+.knapp{display:inline-block;background:var(--himmel);color:var(--natt);font-weight:600;font-size:18px;text-decoration:none;padding:15px 28px;border-radius:99px}
 .liten{color:var(--dempet);font-size:15px;margin-top:4px}
 .scene{position:relative;display:flex;justify-content:center}
 .ringer{position:absolute;pointer-events:none;width:980px;left:50%;top:46%;transform:translate(-50%,-50%);max-width:none}
@@ -131,8 +138,15 @@ footer .kilder{color:var(--dempet);font-size:14px;margin-top:32px}
       <div>
         <h1>Nattbussen <em>snur ikke</em> for deg.</h1>
         <p class="ingress">Fremme er vekkerklokka som går på sted i stedet for tid. Sett målet ditt, legg bort telefonen og bli vekket når du nærmer deg, uansett forsinkelser.</p>
+        <div class="ellers">
         <a class="merke" href="https://apps.apple.com/no/app/id6833546999?l=nb"><img src="bilder/app-store-norsk.svg" width="180" height="60" alt="Last ned fra App Store"></a>
         <p class="snart">Kommer snart til Android</p>
+        </div>
+        <div class="for-android">
+          <p class="snart">Kommer snart til Android</p>
+          <a class="knapp" href="mailto:support@fremme.app?subject=Teste%20Fremme%20p%C3%A5%20Android&amp;body=Hei%21%0D%0A%0D%0AJeg%20vil%20gjerne%20teste%20Fremme%20p%C3%A5%20Android.%0D%0A%0D%0AE-postadressen%20jeg%20bruker%20i%20Play%20Butikk%3A%20%0D%0ATelefonmodell%3A%20%0D%0A">Bli med og test</a>
+          <p class="liten">Har du iPhone? <a href="https://apps.apple.com/no/app/id6833546999?l=nb">Last ned fra App Store</a></p>
+        </div>
         <p class="liten">Alarmen er alltid gratis. Ingen konto og ingen reklame.</p>
       </div>
       <div class="scene">
@@ -207,7 +221,7 @@ footer .kilder{color:var(--dempet);font-size:14px;margin-top:32px}
       <details><summary>Må appen være åpen?</summary><p>Nei. Start alarmen og lås telefonen. Ikke sveip appen bort, og la den få bruke posisjonen din «Alltid», ellers kan ikke alarmen gå i bakgrunnen.</p></details>
       <details><summary>Kan jeg stole helt på den?</summary><p>Fremme er laget for å tåle både forsinkelser og tunneler, men er avhengig av telefonen, batteriet og posisjonen. Ha en ekstra alarm når du absolutt ikke kan kjøre forbi.</p></details>
       <details><summary>Hva sendes ut fra telefonen?</summary><p>Når du søker eller ser avganger nær deg, sendes søket og posisjonen til tjenester som Entur. Hele oversikten står i <a href="https://quiltmaster76.github.io/fremme-web/personvern.html">personvernerklæringen</a>.</p></details>
-      <details><summary>Når kommer Android?</summary><p>Android-utgaven testes nå. Vil du være med og teste, kan du sende en <a href="mailto:support@fremme.app?subject=Teste%20Fremme%20p%C3%A5%20Android">e-post</a>.</p></details>
+      <details><summary>Når kommer Android?</summary><p>Android-utgaven testes nå. Vil du være med og teste, kan du sende oss en <a href="mailto:support@fremme.app?subject=Teste%20Fremme%20p%C3%A5%20Android&amp;body=Hei%21%0D%0A%0D%0AJeg%20vil%20gjerne%20teste%20Fremme%20p%C3%A5%20Android.%0D%0A%0D%0AE-postadressen%20jeg%20bruker%20i%20Play%20Butikk%3A%20%0D%0ATelefonmodell%3A%20%0D%0A">e-post</a>.</p></details>
     </div>
   </div>
 </section>
