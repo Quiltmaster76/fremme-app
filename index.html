@@ -49,13 +49,13 @@ a:focus-visible,summary:focus-visible{outline:3px solid var(--varm);outline-offs
 .helt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding-top:clamp(28px,4vw,48px)}
 .helt h1{font-size:clamp(48px,7vw,92px);line-height:.98}
 .helt h1 em{color:var(--himmel);white-space:nowrap}
-.helt>div:first-child{padding-bottom:clamp(32px,5vw,72px)}
+.helt>div:first-child{position:relative;z-index:1;padding-bottom:clamp(32px,5vw,72px)}
 .helt .ingress{font-size:20px;color:#d3d1cc;max-width:32em;margin:26px 0 30px}
 .merke{display:inline-block}
 .snart{font-weight:600;margin-top:18px}
 .liten{color:var(--dempet);font-size:15px;margin-top:4px}
 .scene{position:relative;display:flex;justify-content:center}
-.ringer{position:absolute;width:980px;left:50%;top:46%;transform:translate(-50%,-50%);max-width:none}
+.ringer{position:absolute;pointer-events:none;width:980px;left:50%;top:46%;transform:translate(-50%,-50%);max-width:none}
 .tlf{position:relative;width:min(100%,300px);border-radius:46px;padding:9px;background:#2b2b34;box-shadow:0 0 0 1px #55555f,0 30px 70px #0009}
 .tlf img{border-radius:38px}
 .scene .tlf{margin-bottom:-110px}
